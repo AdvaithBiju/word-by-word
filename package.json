@@ -1,0 +1,40 @@
+{
+  "name": "word-by-word",
+  "version": "1.0.0",
+  "description": "A web app that helps Malayalam and German speakers in Class 10–12 understand their English lessons one word at a time. Every word has a meaning in the student's language and is linked to a pixel-art picture made in Phaser.",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdvaithBiju/word-by-word.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AdvaithBiju/word-by-word/issues"
+  },
+  "homepage": "https://github.com/AdvaithBiju/word-by-word#readme",
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
