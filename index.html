@@ -6,15 +6,54 @@
   <title>Word by Word</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+Malayalam:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Noto+Sans+Malayalam:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Gardenscapes-style Splash Screen -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-card">
+      <div class="splash-logo">
+        <span class="sl-green">WORD</span>
+        <span class="sl-banner">by WORD</span>
+      </div>
+      <div class="splash-sub">Learn English, one word at a time</div>
+      <div class="splash-bar"><div class="splash-fill"></div></div>
+      <div class="splash-txt">Loading garden...</div>
+    </div>
+  </div>
+
   <header class="top">
-    <a href="#/" class="logo">WORD<span>by</span>WORD</a>
+    <a href="#/" class="logo"><span class="logo-ico">📖</span> WORD <span class="by">by</span> WORD</a>
+    <div class="hud-pills" aria-hidden="true">
+      <div class="hud-pill streak"><span class="hud-ico">🔥</span><span>3 Day Streak</span></div>
+      <div class="hud-pill stars"><span class="hud-ico">⭐</span><span>12 Stars</span></div>
+      <div class="hud-pill xp"><span class="hud-ico">🪙</span><span>316 XP</span></div>
+    </div>
     <div id="langbadge"></div>
   </header>
   <main id="app"></main>
+
+  <script>
+    (function () {
+      var s = document.getElementById('splash');
+      if (s) {
+        setTimeout(function () {
+          s.classList.add('hide');
+          setTimeout(function () { s.remove(); }, 500);
+        }, 1600);
+      }
+      function setScreenBg() {
+        var p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+        var scr = 'home';
+        if (p[0] && p[1] && !p[2]) scr = 'books';
+        else if (p[0] && p[1] && p[2] && p[1] !== 'lesson') scr = 'lessons';
+        document.body.setAttribute('data-screen', scr);
+      }
+      window.addEventListener('hashchange', setScreenBg);
+      setScreenBg();
+    })();
+  </script>
 
   <script src="lib/phaser.min.js"></script>
   <script src="js/sprites.js"></script>
